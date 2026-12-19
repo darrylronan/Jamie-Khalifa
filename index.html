@@ -1,79 +1,230 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jamie Khalifa, independent author exploring digital legacy and planning for the future of your online identity."><title>Jamie Khalifa | Digital Legacy</title><style>
-:root{color-scheme:dark;--green:#83dfb4;--muted:#b9c9c1}*{box-sizing:border-box}body{margin:0;background:#091410;color:#f1f5ef;font:17px/1.7 system-ui,sans-serif}main,header,footer{max-width:1060px;margin:auto;padding:28px 6%}header{display:flex;align-items:center;gap:16px;border-bottom:1px solid #254237}.mark{display:grid;place-items:center;width:54px;height:54px;border:1px solid #69c89c;border-radius:50%;font:26px Georgia;color:var(--green)}.name{letter-spacing:.12em;font-size:14px;text-transform:uppercase}.hero{padding:75px 0 55px;max-width:740px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.22em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}h1{font-size:clamp(42px,7vw,78px);margin:20px 0}h2{font-size:32px;margin:12px 0}p{color:var(--muted);max-width:66ch}.cta{display:inline-block;background:#a4e8c4;color:#092018;padding:13px 24px;border-radius:5px;font-weight:650;text-decoration:none;margin:12px 0}.cta:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.panel{border-top:1px solid #355246;padding:32px 0}.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.topic{background:#12271e;border:1px solid #294738;padding:20px;border-radius:8px}.topic p{font-size:15px;margin-bottom:0}footer{border-top:1px solid #254237;font-size:13px;color:var(--muted)}a{color:var(--green)}
-.analytics-choice{max-width:1060px;margin:0 auto;padding:12px 6%;border-bottom:1px solid #294738;background:#10231b;font-size:13px;line-height:1.45;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.analytics-choice[hidden]{display:none}.analytics-choice p{margin:0;flex:1 1 240px}.analytics-actions{display:flex;gap:8px;flex-wrap:wrap}.analytics-actions button,.privacy-settings{font:inherit;color:var(--green);background:transparent;border:1px solid #4d916c;border-radius:5px;padding:8px 12px;cursor:pointer}.analytics-actions button:hover,.privacy-settings:hover{background:#183b2a}.analytics-actions button:focus-visible,.privacy-settings:focus-visible{outline:3px solid white;outline-offset:3px}.privacy-settings{padding:3px 7px;margin-top:8px}
-</style></head><body><header><span class="mark" aria-hidden="true">JK</span><span class="name">Jamie Khalifa · Independent author</span></header><section id="analytics-choice" class="analytics-choice" aria-label="Optional website analytics" hidden><p>Allow optional Google Analytics to measure visits and clicks to Amazon? You can decline and still access the book.</p><div class="analytics-actions"><button type="button" id="analytics-allow">Allow analytics</button><button type="button" id="analytics-deny">No thanks</button></div></section><main><section class="hero"><div class="eyebrow">Digital legacy / Kindle ebook</div><h1>Your digital life deserves a plan.</h1><p>Your photos, social profiles and online identity can outlive you. Consider what you want to preserve, protect or leave behind.</p><p><strong>Digital Legacy — a Kindle ebook by Jamie Khalifa.</strong> Explore how to manage your online presence and prepare for its future, before and after death.</p><a class="cta" href="https://www.amazon.com/dp/B0DMNGXLCN">See price &amp; buy on Amazon</a><p><small>Available through Amazon Kindle. Pricing and purchases are handled by Amazon.</small></p></section><section class="panel"><div class="eyebrow">The subject</div><h2>Is this book for you?</h2><div class="topics"><article class="topic"><strong>Online identity</strong><p>For readers who care about their online reputation and the identity they leave behind.</p></article><article class="topic"><strong>Digital memories</strong><p>For families thinking about preserving personal photographs, messages and memories.</p></article><article class="topic"><strong>Planning ahead</strong><p>For anyone beginning to think about their digital legacy alongside other future plans.</p></article></div></section><section class="panel"><div class="eyebrow">About the author</div><h2>Jamie Khalifa</h2><p>Jamie Khalifa is an independent author writing about digital legacy and the future of our online identities. The ebook is distributed through Amazon Kindle.</p><a href="https://www.amazon.com/dp/B0DMNGXLCN">See the Kindle ebook on Amazon</a></section></main><footer>Jamie Khalifa · Independent author website. This site does not process payments or collect visitor information through forms. External purchases are handled by Amazon.<p>Optional Google Analytics uses cookies and measures page visits and links clicked only when you allow it. Advertising personalization is disabled. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p><button type="button" class="privacy-settings" id="analytics-settings" aria-controls="analytics-choice">Analytics preferences</button></footer><script>
-(() => {
-  'use strict';
-  const id = 'G-NXJCWG3P0T';
-  const key = 'jamie-k-analytics-consent-v1';
-  const choice = document.getElementById('analytics-choice');
-  const allow = document.getElementById('analytics-allow');
-  const deny = document.getElementById('analytics-deny');
-  const settings = document.getElementById('analytics-settings');
-  let active = false;
-  let consent = null;
-  try { consent = localStorage.getItem(key); } catch (_) {}
-  const states = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied'};
-  function remember(value) {
-    consent = value;
-    try { localStorage.setItem(key, value); } catch (_) {}
-    choice.hidden = true;
-  }
-  function startAnalytics() {
-    if (active || consent !== 'allow') return;
-    active = true;
-    window['ga-disable-' + id] = false;
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    gtag('consent', 'default', states);
-    gtag('consent', 'update', {...states,analytics_storage:'granted'});
-    gtag('js', new Date());
-    const page = new URL(location.href);
-    const campaign = new URLSearchParams();
-    // Preserve campaign attribution without passing unrelated query parameters.
-    for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
-      const v = page.searchParams.get(k);
-      if (v && /^[a-zA-Z0-9_.~-]{1,120}$/.test(v)) campaign.set(k,v);
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digital Legacy by Jamie Khalifa: a concise Kindle guide to managing your online presence, protecting digital memories and planning what you leave behind.">
+  <title>Digital Legacy | Jamie Khalifa</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071b15; --surface: #102a21; --ink: #f7f3e9; --muted: #bdd0c5;
+      --accent: #a4e8c4; --line: #315447; --cta: #a6e8c1; --cta-ink: #08291b;
     }
-    page.search = campaign.toString();
-    page.hash = '';
-    let referrer = '';
-    try { if (document.referrer) referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
-    gtag('config', id, {
-      allow_google_signals:false,
-      allow_ad_personalization_signals:false,
-      cookie_prefix:'jkdl',
-      cookie_path:'/Jamie-Khalifa/',
-      cookie_expires:60*60*24*30,
-      page_location:page.href,
-      page_referrer:referrer
-    });
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    document.head.appendChild(tag);
-  }
-  function removeSiteAnalyticsCookies() {
-    for (const item of document.cookie.split(';')) {
-      const name = item.split('=')[0].trim();
-      if (!/^jkdl_/.test(name)) continue;
-      for (const domain of ['', '; domain=' + location.hostname]) {
-        document.cookie = name + '=; Max-Age=0; path=/Jamie-Khalifa/; Secure; SameSite=Lax' + domain;
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .wrap { max-width: 1110px; padding-inline: clamp(20px, 5vw, 64px); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 13px; min-height: 74px; }
+    .mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #81c9a6; border-radius: 50%; font: 21px Georgia, serif; color: var(--accent); flex-shrink: 0; }
+    .brand-name { font-weight: 650; letter-spacing: .04em; }
+    .brand-role { font-size: 12px; color: var(--muted); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(235px, .75fr); grid-template-areas: "heading cover" "summary cover" "purchase cover"; column-gap: clamp(30px, 6vw, 76px); align-items: center; align-content: center; padding-block: clamp(35px, 7vw, 82px); }
+    .heading { grid-area: heading; align-self: end; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+    h1,h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; line-height: 1.13; letter-spacing: -.025em; margin: 0; }
+    h1 { font-size: clamp(37px, 4.7vw, 64px); max-width: 17ch; }
+    h2 { font-size: clamp(28px, 3.1vw, 39px); }
+    .summary { grid-area: summary; align-self: center; padding-block: 16px 12px; }
+    .book-title { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+    .book-title span { font-weight: 400; color: var(--muted); font-size: 15px; }
+    .description { margin: 0; color: var(--muted); font-size: clamp(15px, 1.4vw, 18px); max-width: 48ch; }
+    .cover { grid-area: cover; margin: 0; justify-self: center; align-self: center; width: min(100%, 315px); }
+    .cover img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 18px 55px #0007, 0 0 0 1px #ffffff1f; }
+    .purchase { grid-area: purchase; align-self: start; }
+    .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px 13px; margin: 0 0 12px; }
+    .price strong { font-size: 33px; color: var(--ink); line-height: 1; letter-spacing: -.045em; }
+    .price span { color: var(--muted); font-size: 14px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 53px; background: var(--cta); color: var(--cta-ink); font-size: 16px; font-weight: 750; text-decoration: none; padding: 13px 24px; border-radius: 7px; transition: background-color .15s ease; }
+    .cta:hover { background: #c6f4d8; }
+    .price-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+    .benefits { padding-block: 37px 38px; border-top: 1px solid var(--line); }
+    .benefit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 24px 0 0; gap: 14px; }
+    .benefit-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+    .benefit-list strong { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+    .benefit-list span { display: block; font-size: 15px; color: var(--muted); }
+    .closing { border-top: 1px solid var(--line); padding-block: 34px 42px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+    .closing p { color: var(--muted); margin: 8px 0 0; }
+    footer { border-top: 1px solid var(--line); padding-block: 24px 30px; color: var(--muted); font-size: 12px; }
+    footer p { max-width: 74ch; margin: 0 0 9px; }
+    .analytics-choice { border-bottom: 1px solid var(--line); background: var(--surface); padding-block: 12px; }
+    .analytics-choice[hidden] { display: none; }
+    .choice-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+    .choice-inner p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); flex: 1 1 230px; }
+    .analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .analytics-actions button, .privacy-settings { font: inherit; font-size: 12px; color: var(--accent); background: transparent; border: 1px solid #57866e; border-radius: 5px; padding: 7px 12px; cursor: pointer; }
+    .analytics-actions button:hover, .privacy-settings:hover { background: #1b4030; }
+    @media (max-width: 680px) {
+      .brand { min-height: 62px; }
+      .hero { grid-template-columns: minmax(112px, .78fr) minmax(0, 1.22fr); grid-template-areas: "heading heading" "cover summary" "purchase purchase"; gap: 22px 18px; padding-block: 30px 34px; }
+      h1 { max-width: 100%; font-size: clamp(35px, 8vw, 47px); }
+      .cover { width: min(100%, 170px); justify-self: center; }
+      .summary { padding: 0; }
+      .book-title { font-size: 19px; }
+      .book-title span { display: block; font-size: 13px; }
+      .description { font-size: 15px; line-height: 1.5; }
+      .cta { width: 100%; }
+      .price { margin-bottom: 12px; }
+      .benefit-list { grid-template-columns: 1fr; gap: 10px; }
+      .benefit-list li { padding: 15px 17px; }
+      .closing { display: block; }
+      .closing .cta { margin-top: 16px; }
+    }
+    @media (max-width: 360px) {
+      .hero { grid-template-columns: 103px minmax(0, 1fr); gap: 19px 12px; }
+      .wrap { padding-inline: 15px; }
+      .book-title { font-size: 17px; }
+      .description { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <span class="mark" aria-hidden="true">JK</span>
+      <div><div class="brand-name">Jamie Khalifa</div><div class="brand-role">Independent author</div></div>
+    </div>
+  </header>
+  <section id="analytics-choice" class="analytics-choice" aria-label="Optional website analytics" hidden>
+    <div class="wrap choice-inner">
+      <p>Allow optional Google Analytics to measure visits and clicks to Amazon? You can decline and still access the book.</p>
+      <div class="analytics-actions">
+        <button type="button" id="analytics-allow">Allow analytics</button>
+        <button type="button" id="analytics-deny">No thanks</button>
+      </div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="heading">
+        <p class="eyebrow">Digital legacy · Kindle ebook</p>
+        <h1 id="hero-heading">What happens to your digital life after you're gone?</h1>
+      </div>
+      <figure class="cover">
+        <img src="book-cover.webp" width="562" height="843" alt="Digital Legacy: How to Manage Your Online Presence and Secure Your Digital Footprint After Death. Book cover showing a tree with circuit-like roots." fetchpriority="high">
+      </figure>
+      <div class="summary">
+        <p class="book-title">Digital Legacy <span>by Jamie Khalifa</span></p>
+        <p class="description">A concise guide to protecting digital memories, managing online accounts and preparing clear instructions for your loved ones.</p>
+      </div>
+      <div class="purchase">
+        <p class="price"><strong>$3</strong><span>USD · 26-page Kindle ebook</span></p>
+        <a class="cta" data-amazon-cta="hero" href="https://www.amazon.com/dp/B0DMNGXLCN">Read sample or buy on Amazon</a>
+        <p class="price-note">View the current price, sample and purchase options on Amazon.</p>
+      </div>
+    </section>
+    <section class="benefits" aria-labelledby="benefits-heading">
+      <h2 id="benefits-heading">What the book covers</h2>
+      <ul class="benefit-list">
+        <li><strong>Preserve your memories</strong><span>Think through what happens to photographs, personal messages and other digital memories.</span></li>
+        <li><strong>Organize your online accounts</strong><span>Explore managing digital assets, passwords and sensitive information.</span></li>
+        <li><strong>Plan your digital legacy</strong><span>Learn about digital wills and legacy contacts for online platforms.</span></li>
+        <li><strong>Communicate your wishes</strong><span>Help your loved ones understand how you want your digital presence handled.</span></li>
+      </ul>
+    </section>
+    <section class="closing" aria-labelledby="closing-heading">
+      <div>
+        <h2 id="closing-heading">Start with a practical guide.</h2>
+        <p>Digital Legacy — by Jamie Khalifa. Available on Kindle.</p>
+      </div>
+      <a class="cta" data-amazon-cta="closing" href="https://www.amazon.com/dp/B0DMNGXLCN">View the ebook on Amazon</a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Jamie Khalifa · Independent author website. This site does not process payments or collect visitor information through forms. External purchases are handled by Amazon.</p>
+      <p>Optional Google Analytics uses cookies and measures page visits and links clicked only when you allow it. Advertising personalization is disabled. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
+      <button type="button" class="privacy-settings" id="analytics-settings" aria-controls="analytics-choice">Analytics preferences</button>
+    </div>
+  </footer>
+  <script>
+  (() => {
+    'use strict';
+    const id = 'G-NXJCWG3P0T';
+    const key = 'jamie-k-analytics-consent-v1';
+    const choice = document.getElementById('analytics-choice');
+    const allow = document.getElementById('analytics-allow');
+    const deny = document.getElementById('analytics-deny');
+    const settings = document.getElementById('analytics-settings');
+    let active = false;
+    let consent = null;
+    try { consent = localStorage.getItem(key); } catch (_) {}
+    const states = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied'};
+    function remember(value) {
+      consent = value;
+      try { localStorage.setItem(key, value); } catch (_) {}
+      choice.hidden = true;
+    }
+    function gtag(){ if (active && consent === 'allow') window.dataLayer.push(arguments); }
+    function startAnalytics() {
+      if (active || consent !== 'allow') return;
+      active = true;
+      window['ga-disable-' + id] = false;
+      window.dataLayer = window.dataLayer || [];
+      gtag('consent', 'default', states);
+      gtag('consent', 'update', {...states,analytics_storage:'granted'});
+      gtag('js', new Date());
+      const page = new URL(location.href);
+      const campaign = new URLSearchParams();
+      // Preserve campaign attribution without passing unrelated query parameters.
+      for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+        const v = page.searchParams.get(k);
+        if (v && /^[a-zA-Z0-9_.~-]{1,120}$/.test(v)) campaign.set(k,v);
+      }
+      page.search = campaign.toString();
+      page.hash = '';
+      let referrer = '';
+      try { if (document.referrer) referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
+      gtag('config', id, {
+        allow_google_signals:false,
+        allow_ad_personalization_signals:false,
+        cookie_prefix:'jkdl',
+        cookie_path:'/Jamie-Khalifa/',
+        cookie_expires:60*60*24*30,
+        page_location:page.href,
+        page_referrer:referrer
+      });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(tag);
+    }
+    function removeSiteAnalyticsCookies() {
+      for (const item of document.cookie.split(';')) {
+        const name = item.split('=')[0].trim();
+        if (!/^jkdl_/.test(name)) continue;
+        for (const domain of ['', '; domain=' + location.hostname]) {
+          document.cookie = name + '=; Max-Age=0; path=/Jamie-Khalifa/; Secure; SameSite=Lax' + domain;
+        }
       }
     }
-  }
-  allow.addEventListener('click', () => { remember('allow'); startAnalytics(); });
-  deny.addEventListener('click', () => {
-    remember('deny');
-    if (active) {
-      window['ga-disable-' + id] = true;
-      removeSiteAnalyticsCookies();
-      location.reload();
-    }
-  });
-  settings.addEventListener('click', () => { choice.hidden = false; choice.scrollIntoView({block:'nearest'}); allow.focus(); });
-  if (consent === 'allow') startAnalytics();
-  else if (consent !== 'deny') choice.hidden = false;
-})();
-</script></body></html>
+    // Measure only these book links, separately from generic outbound clicks.
+    // Do not block navigation, send any personal details, or count this as a purchase.
+    document.querySelectorAll('[data-amazon-cta]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!active || consent !== 'allow') return;
+        gtag('event', 'amazon_outbound', {
+          cta_location: link.dataset.amazonCta,
+          link_url: 'https://www.amazon.com/dp/B0DMNGXLCN'
+        });
+      });
+    });
+    allow.addEventListener('click', () => { remember('allow'); startAnalytics(); });
+    deny.addEventListener('click', () => {
+      remember('deny');
+      if (active) {
+        window['ga-disable-' + id] = true;
+        removeSiteAnalyticsCookies();
+        location.reload();
+      }
+    });
+    settings.addEventListener('click', () => { choice.hidden = false; choice.scrollIntoView({block:'nearest'}); allow.focus(); });
+    if (consent === 'allow') startAnalytics();
+    else if (consent !== 'deny') choice.hidden = false;
+  })();
+  </script>
+</body>
+</html>
